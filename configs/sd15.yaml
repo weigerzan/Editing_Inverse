@@ -1,0 +1,11 @@
+data:
+  image_size: 512
+  channels: 3
+  path:
+  logit_transform: false
+  uniform_dequantization: false
+  gaussian_dequantization: false
+  random_flip: false
+  rescaled: true
+  num_workers: 32
+  out_of_dist: false
