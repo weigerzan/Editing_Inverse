@@ -91,8 +91,8 @@ class Diffusion(object):
     @torch.no_grad()
     def sample_sequence(self, model, cls_fn=None):
         args, config = self.args, self.config
-        from datasets.cocoval import CocoVal100
-        test_dataset = CocoVal100(data_root="/nas/datasets/zjw/DP_tradeoff/coco_100_for_inversion_512")        
+        from datasets.laion import LAION
+        test_dataset = LAION(data_root="/nas/datasets/zjw/Edit_inverse/Laion_1k_100imgs")     
         if args.subset_start >= 0 and args.subset_end > 0:
             assert args.subset_end > args.subset_start
             test_dataset = torch.utils.data.Subset(test_dataset, range(args.subset_start, args.subset_end))
