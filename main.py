@@ -9,6 +9,7 @@ import torch
 import numpy as np
 
 from inverse_utils.diffusion_sd15 import Diffusion
+from inverse_utils.diffusion_instructp2p import Diffusion as Diffusion_Edit
 # from opt_gradient_utils.diffusion_opt import Diffusion
 
 torch.set_printoptions(sci_mode=False)
@@ -175,7 +176,10 @@ def main():
     # logging.info("Exp comment = {}".format(args.comment))
 
     try:
-        runner = Diffusion(args, config)
+        if 'edit' in args.algo:
+            runner = Diffusion_Edit(args, config)
+        else:
+            runner = Diffusion(args, config)
         runner.sample()
     except Exception:
         logging.error(traceback.format_exc())
